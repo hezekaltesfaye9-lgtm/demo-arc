@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & base */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Montserrat', sans-serif; color:#333; line-height:1.6; overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; border-radius:10px; }
+
+/* Header */
+header { position: fixed; top:0; left:0; width: 100%; background: rgba(28,28,28,0.95); color:#fff; padding: 15px 50px; display:flex; justify-content:space-between; align-items:center; z-index:1000; transition: top 0.3s; }
+header h1 { font-size:24px; font-weight:700; letter-spacing:1px; }
+nav a { margin-left:25px; font-weight:500; transition: color 0.3s; position:relative; }
+nav a.active::after { content:""; position:absolute; bottom:-5px; left:0; width:100%; height:3px; background:#f39c12; border-radius:3px; }
+nav a:hover { color:#f39c12; }
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: #1c1c1c url('image1.jpg') center/cover no-repeat; /* Replace image1.jpg with your actual path */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  opacity:1;
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  z-index:1;
+}
+.hero-content {
+  position: relative;
+  text-align:center;
+  color: #fff;
+  max-width:800px;
+  z-index:2;
+  opacity:0;
+  transform: translateY(20px);
+  animation:fadeInHero 1s forwards 0.5s;
+}
+.hero-content h2 { font-size:48px; margin-bottom:20px; }
+.hero-content p { font-size:20px; }
+
+/* Sections */
+section { padding:80px 20px; max-width:1200px; margin:0 auto; opacity:0; transform:translateY(50px); transition: all 1s ease-out; }
+section h2 { font-size:36px; text-align:center; margin-bottom:50px; position:relative; }
+section h2::after { content:""; width:60px; height:3px; background:#f39c12; display:block; margin:10px auto 0; border-radius:3px; }
+
+/* About */
+#about p { text-align:center; max-width:800px; margin:auto; font-size:18px; }
+
+/* Services */
+.services { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; }
+.service-card { flex:1 1 300px; background:#f4f4f4; padding:30px; border-radius:15px; text-align:center; transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s; opacity:0; transform:translateY(50px);}
+.service-card:hover { transform:translateY(-10px); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.service-card h3 { margin-bottom:15px; color:#1c1c1c; }
+.learn-btn { margin-top:15px; padding:10px 20px; border:none; border-radius:8px; background:#1c1c1c; color:#fff; font-size:16px; cursor:pointer; transition: background 0.3s; }
+.learn-btn:hover { background:#f39c12; }
+
+/* Modal Popup */
+#serviceModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:2000; }
+#serviceModal .modal-content { background:#fff; padding:30px; border-radius:15px; max-width:700px; width:90%; position:relative; }
+#serviceModal .modal-content span { position:absolute; top:15px; right:20px; font-size:24px; cursor:pointer; }
+
+/* Gallery */
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.gallery img { transition: transform 0.3s, opacity 0.6s; opacity:0; transform:scale(0.9); cursor:pointer; }
+.gallery img:hover { transform: scale(1.05); }
+
+/* Lightbox */
+#lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:3000; }
+#lightbox img { max-width:90%; max-height:90%; border-radius:10px; }
+#lightbox span { position:absolute; top:20px; right:30px; font-size:30px; color:#fff; cursor:pointer; }
+
+/* Contact */
+.contact form { max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+.contact input, .contact textarea { padding:15px; border-radius:10px; border:1px solid #ccc; font-size:16px; width:100%; }
+.contact button { padding:15px; border:none; border-radius:10px; background:#1c1c1c; color:#fff; font-size:18px; cursor:pointer; transition: background 0.3s; }
+.contact button:hover { background:#f39c12; }
+
+/* Footer */
+footer { background:#1c1c1c; color:#fff; text-align:center; padding:20px; }
+footer a { color:#f39c12; margin:0 10px; }
+
+/* Smooth scrolling */
+html { scroll-behavior:smooth; }
+
+/* Animations */
+@keyframes fadeInHero { to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+
+/* Responsive */
+@media(max-width:768px){
+  header { flex-direction:column; padding:15px 20px; }
+  nav a { margin:10px; }
+  .hero-content h2 { font-size:32px; }
+  .hero-content p { font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Demo Architecture</h1>
+  <nav>
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#gallery" class="nav-link">Gallery</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2>Designing Dreams, Building Futures</h2>
+    <p>We create modern, sustainable architectural solutions tailored to your vision.</p>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>Demo Architecture is committed to delivering creative and innovative architectural solutions. Our team blends design, functionality, and sustainability to bring your dream projects to life.</p>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="service-card">
+      <h3>Residential Design</h3>
+      <p>We design modern, functional, and sustainable homes tailored to your lifestyle.</p>
+      <button class="learn-btn" onclick="openModal('residential')">Learn More</button>
+    </div>
+    <div class="service-card">
+      <h3>Commercial Projects</h3>
+      <p>We create professional spaces that maximize efficiency, productivity, and brand identity.</p>
+      <button class="learn-btn" onclick="openModal('commercial')">Learn More</button>
+    </div>
+    <div class="service-card">
+      <h3>Interior Design</h3>
+      <p>We transform interiors with elegant layouts, lighting, and finishing touches.</p>
+      <button class="learn-btn" onclick="openModal('interior')">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="serviceModal">
+  <div class="modal-content">
+    <span onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalContent" style="margin-top:20px; font-size:16px; line-height:1.6;"></p>
+  </div>
+</div>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2>Our Gallery</h2>
+  <div class="gallery">
+    <img src="image.jpg.jpg" alt="Project 1" onclick="openLightbox(this)">
+    <img src="image2.jpg.jpg" alt="Project 2" onclick="openLightbox(this)">
+    <img src="image3.ipg.jpg" alt="Project 3" onclick="openLightbox(this)">
+    <img src="image5.jpg.jpg" alt="Project 4" onclick="openLightbox(this)">
+    <img src="image4.jpg.jpg" alt="project 5" onclick="openLightbox"(this)">
+    <img src="image6.jpg.jpg" alt="Project 6" onclick="openLightbox"(this)">
+    <img src="image7.jpg.jpg" alt="project 7" onclick="openLightbox"(this)">
+    <img src="image8.jpg.jpg" alt="project 7" onclick="openLightbox"(this)">
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg">
+  <span onclick="closeLightbox()">&times;</span>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Demo Architecture | Email: <a href="mailto:demo Architecture@gmail.com">demo Architecture@gmail.com</a></p>
+</footer>
+
+<script>
+// Scroll animation
+const sections = document.querySelectorAll('section, .service-card, .gallery img');
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(el => observer.observe(el));
+
+// Service modal
+function openModal(service) {
+  const modal = document.getElementById('serviceModal');
+  const title = document.getElementById('modalTitle');
+  const content = document.getElementById('modalContent');
+  if(service === 'residential'){
+    title.innerText = 'Residential Design';
+    content.innerText = 'Our Residential Design service includes customized home layouts, sustainable energy solutions, 3D visualization, material selection guidance, and project management.';
+  } else if(service === 'commercial'){
+    title.innerText = 'Commercial Projects';
+    content.innerText = 'Our Commercial Projects service covers office buildings, retail spaces, restaurants, and mixed-use developments.';
+  } else if(service === 'interior'){
+    title.innerText = 'Interior Design';
+    content.innerText = 'Our Interior Design service transforms interiors to combine beauty and functionality.';
+  }
+  modal.style.display = 'flex';
+}
+function closeModal() { document.getElementById('serviceModal').style.display = 'none'; }
+
+// Gallery Lightbox
+function openLightbox(img) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  lightboxImg.src = img.src;
+  lightbox.style.display = 'flex';
+}
+function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+
+// Navbar highlight
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let fromTop = window.scrollY + 100;
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.hash);
+    if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
